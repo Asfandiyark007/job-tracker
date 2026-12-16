@@ -69,7 +69,7 @@ func TestNewApplicationValidtion(t *testing.T) {
 		{
 			name:    "Whitespace company",
 			company: "    ",
-			role:    "",
+			role:    "Go Intern",
 			wantErr: true,
 		},
 		{
