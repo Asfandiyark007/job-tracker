@@ -44,4 +44,33 @@ func TestStore(t *testing.T) {
 		}
 	})
 
+	t.Run("Get ID", func(t *testing.T) {
+
+		saved := store.Save(app1)
+
+		t.Run("Existing ID", func(t *testing.T) {
+			got, err := store.Get(saved.ID)
+
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+
+			if got.Company != saved.Company {
+				t.Errorf("got %s, want %s", got.Company, saved.Company)
+			}
+		})
+
+		t.Run("Missing ID", func(t *testing.T) {
+			_, err := store.Get(999)
+
+			if err != ErrNotFound {
+				t.Errorf("got error %v, want %v", err, ErrNotFound)
+			}
+		})
+	})
+
+	t.Run("Retrieve by ID", func(t *testing.T) {
+
+	})
+
 }
