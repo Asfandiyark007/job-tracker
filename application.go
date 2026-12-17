@@ -6,6 +6,7 @@ import (
 )
 
 type Application struct {
+	ID      int
 	Company string
 	Role    string
 	Stage   string

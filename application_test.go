@@ -6,7 +6,7 @@ import (
 
 func TestNewApplication(t *testing.T) {
 	t.Run("Default application values", func(t *testing.T) {
-		got, err := NewApplication("Acme", "Go Intern", "")
+		got, err := NewApplication("Acme", "Go Intern")
 		want := Application{
 			Company: "Acme",
 			Role:    "Go Intern",
@@ -29,7 +29,7 @@ func TestNewApplication(t *testing.T) {
 	})
 
 	t.Run("Different application values", func(t *testing.T) {
-		got, err := NewApplication("Google", "Backend", "")
+		got, err := NewApplication("Google", "backend")
 		want := Application{
 			Company: "Google",
 			Role:    "backend",
@@ -95,7 +95,7 @@ func TestNewApplicationValidtion(t *testing.T) {
 	}
 	for _, tC := range testCases {
 		t.Run(tC.name, func(t *testing.T) {
-			_, err := NewApplication(tC.company, tC.role, "")
+			_, err := NewApplication(tC.company, tC.role)
 			if (err != nil) != tC.wantErr {
 				t.Errorf("New Appliction() error = %v, wantErr=%v", err, tC.wantErr)
 			}
