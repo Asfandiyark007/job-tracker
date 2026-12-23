@@ -12,11 +12,13 @@ func TestStore(t *testing.T) {
 		Company: "Acme",
 		Role:    "backend",
 		Stage:   "Applied",
+		ID:      1,
 	}
 	app2 := Application{
 		Company: "Google",
 		Role:    "Go Intern",
 		Stage:   "interview",
+		ID:      2,
 	}
 
 	saved1 := store.Save(app1)
@@ -91,7 +93,6 @@ func TestStore(t *testing.T) {
 		}
 	})
 
-	// if we run this 100 times this should fail (go test -run 'TestStore/List_sorted_by_ID' -count=100)
 	t.Run("List sorted by ID", func(t *testing.T) {
 		store := NewStore()
 		store.Save(app1)
@@ -99,12 +100,32 @@ func TestStore(t *testing.T) {
 
 		got := store.List()
 
+		// if we run this 100 times this should fail (go test -run 'TestStore/List_sorted_by_ID' -count=100)
+		// if we did not sort before this.
 		if got[0].ID != 1 {
 			t.Errorf("got %d, want %d", got[0].ID, 1)
 		}
 
 		if got[1].ID != 2 {
 			t.Errorf("got %d, want %d", got[1].ID, 2)
+		}
+
+	})
+
+	t.Run("Changing returned slice leaves store unchanged", func(t *testing.T) {
+		store := NewStore()
+		saved := store.Save(app1)
+
+		got := store.List()
+
+		got[0].Company = "Microsoft"
+		want, err := store.Get(saved.ID)
+		if err != nil {
+			t.Fatalf("Fatal Error: Get(), %q", err)
+		}
+
+		if want.Company != app1.Company {
+			t.Errorf("got %q, want %q", want.Company, app1.Company)
 		}
 
 	})

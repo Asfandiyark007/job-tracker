@@ -2,6 +2,7 @@ package jobtracker
 
 import (
 	"errors"
+	"sort"
 	"sync"
 )
 
@@ -44,9 +45,17 @@ func (s *Store) Get(id int) (Application, error) {
 }
 
 func (s *Store) List() []Application {
+
+	s.mu.RLock()
+
 	applications := []Application{}
+
 	for _, value := range s.apps {
 		applications = append(applications, value)
 	}
+	s.mu.RUnlock()
+
+	sort.SliceStable(applications, func(i, j int) bool { return applications[i].ID < applications[j].ID })
+
 	return applications
 }
