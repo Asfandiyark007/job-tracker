@@ -91,4 +91,22 @@ func TestStore(t *testing.T) {
 		}
 	})
 
+	// if we run this 100 times this should fail (go test -run 'TestStore/List_sorted_by_ID' -count=100)
+	t.Run("List sorted by ID", func(t *testing.T) {
+		store := NewStore()
+		store.Save(app1)
+		store.Save(app2)
+
+		got := store.List()
+
+		if got[0].ID != 1 {
+			t.Errorf("got %d, want %d", got[0].ID, 1)
+		}
+
+		if got[1].ID != 2 {
+			t.Errorf("got %d, want %d", got[1].ID, 2)
+		}
+
+	})
+
 }
