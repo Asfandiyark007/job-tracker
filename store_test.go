@@ -69,8 +69,26 @@ func TestStore(t *testing.T) {
 		})
 	})
 
-	t.Run("Retrieve by ID", func(t *testing.T) {
+	t.Run("Retrieve list", func(t *testing.T) {
+		store := NewStore()
+		got := store.List()
 
+		if len(got) != 0 {
+			t.Errorf("got %d, wanted 0", len(got))
+		}
+	})
+
+	t.Run("List two saved records", func(t *testing.T) {
+		store := NewStore()
+		store.Save(app1)
+		store.Save(app2)
+
+		got := len(store.List())
+		want := 2
+
+		if got != want {
+			t.Errorf("got %d,want %d", got, want)
+		}
 	})
 
 }

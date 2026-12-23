@@ -42,3 +42,11 @@ func (s *Store) Get(id int) (Application, error) {
 	}
 	return app, nil
 }
+
+func (s *Store) List() []Application {
+	applications := []Application{}
+	for _, value := range s.apps {
+		applications = append(applications, value)
+	}
+	return applications
+}
